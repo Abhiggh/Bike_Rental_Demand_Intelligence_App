@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors / operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter runtime files
+.ipynb_checkpoints/
+
+# Streamlit secrets (never commit credentials)
+.streamlit/secrets.toml
+
+# Logs and temporary files
+*.log
+*.tmp
