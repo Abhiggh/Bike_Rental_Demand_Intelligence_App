@@ -1,4 +1,4 @@
-<h1 align="center">Bike Rental Demand Intelligence</h1>
+<h1 align="center">Bike Rental Demand Intelligence App</h1>
 
 ## Overview
 
