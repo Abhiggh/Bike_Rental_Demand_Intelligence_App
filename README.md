@@ -137,7 +137,7 @@ cd <your-repository>
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate
 ```
 
 **macOS / Linux**
