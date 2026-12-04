@@ -1,17 +1,4 @@
-<div align="center">
-  <img src="assets/readme-hero.svg" alt="Bike Rental Demand Intelligence" width="100%" />
-  <br/><br/>
-  <a href="#overview"><img src="https://img.shields.io/badge/Project-Machine%20Learning-145b50?style=flat-square" alt="Machine Learning Project"/></a>
-  <a href="#application"><img src="https://img.shields.io/badge/Interface-Streamlit-ff4b4b?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/></a>
-  <a href="#model-performance"><img src="https://img.shields.io/badge/Model-Random%20Forest-287a67?style=flat-square" alt="Random Forest"/></a>
-  <a href="#run-locally"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python"/></a>
-</div>
-
-<br/>
-
-> **An end-to-end bike-sharing demand analytics application** — combining historical data exploration, feature engineering, regression modelling and interactive hourly demand estimation.
-
----
+<h1 align="center">Bike Rental Demand Intelligence</h1>
 
 ## Overview
 
@@ -21,7 +8,6 @@ Bike rental demand changes throughout the day and across seasons. Weather condit
 
 The application is built with **Streamlit** and uses a saved, tuned **Random Forest Regressor** with its matching categorical encoder.
 
-> **Scope:** the model was trained on observations from 2011–2012. It estimates demand for scenarios within that historical period; it is not a live forecast or a real-time fleet availability system.
 
 ## At a glance
 
@@ -51,18 +37,18 @@ The charts below are generated from the cleaned project dataset. They illustrate
 <table>
   <tr>
     <td width="50%">
-      <img src="assets/readme-season-demand.png" alt="Average hourly rentals by season" width="100%"/>
+      <h> Average hourly rentals by season </h>
     </td>
     <td width="50%">
-      <img src="assets/readme-monthly-demand.png" alt="Average hourly rentals by month" width="100%"/>
+      <h> Average hourly rentals by month </h>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img src="assets/readme-hourly-demand.png" alt="Average hourly rentals by time of day" width="100%"/>
+      <h> Average hourly rentals by time of day </h>
     </td>
     <td width="50%">
-      <img src="assets/readme-feature-importance.png" alt="Top feature importances in the deployed Random Forest" width="100%"/>
+      <h> Top feature importances in the deployed Random Forest </h>
     </td>
   </tr>
 </table>
@@ -89,7 +75,7 @@ flowchart TD
     H --> I["Estimated hourly rentals"]
 ```
 
-### Dataset
+## Dataset
 
 The project uses **17,379 hourly observations** with 17 original attributes. The records span **01 Jan 2011 to 31 Dec 2012**.
 
@@ -101,7 +87,7 @@ The project uses **17,379 hourly observations** with 17 original attributes. The
 | User information | Casual and registered users |
 | Prediction target | `cnt` — total rentals in the hour |
 
-### Preparation and feature engineering
+## Preparation and feature engineering
 
 1. The source marker `?` is treated as missing data.
 2. The date column is parsed into datetime values and numeric columns are converted to numeric types.
@@ -112,9 +98,6 @@ The project uses **17,379 hourly observations** with 17 original attributes. The
 7. Weather-derived features include `temp_difference` and `comfort_index`.
 8. Categorical features are transformed with the fitted `OneHotEncoder`, producing a final matrix of **36 model inputs**.
 
-### Leakage prevention
-
-The modelling target is `cnt_log = log1p(cnt)`. The identifier `instant` is not used as a predictor. The columns `cnt`, `casual` and `registered` are excluded from model inputs because they disclose the target or its components.
 
 ## Model performance
 
@@ -140,8 +123,6 @@ The estimator predicts the log-transformed target. The application converts the 
 - Python **3.11 or 3.12** (recommended)
 - Git
 - The dataset and model artifacts included in this repository
-
-The saved model was serialized with **scikit-learn 1.7.2**. Keep the version pinned as specified in `requirements.txt` when loading the model.
 
 ### 1. Clone the repository
 
@@ -248,7 +229,6 @@ The current repository test suite contains **3 tests** covering model-service fe
 - **Prediction uncertainty:** estimates are model outputs, not observed rental counts or guaranteed fleet requirements.
 - **Interpretability:** correlation and feature importance are not causal evidence.
 
-For more detail on intended use, training, evaluation and limitations, see [`MODEL_CARD.md`](MODEL_CARD.md).
 
 ---
 
