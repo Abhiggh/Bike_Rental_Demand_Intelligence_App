@@ -1,9 +1,9 @@
-<h1 align="center">Bike Rental Demand Intelligence App</h1>
+<h1 align="center">🚲 Bike Rental Demand Intelligence App</h1>
 
 <p align="center"> <a href="https://bikerentaldemandintelligenceapp-hfsksblcgjy5aivdmubd3a.streamlit.app/"><strong>🚀 Launch App</strong></a>
 </p>
 
-## Overview
+## 📋 Overview
 
 Bike rental demand changes throughout the day and across seasons. Weather conditions, temperature, humidity and working-day patterns also influence how many bikes are rented.
 
@@ -12,7 +12,7 @@ Bike rental demand changes throughout the day and across seasons. Weather condit
 The application is built with **Streamlit** and uses a saved, tuned **Random Forest Regressor** with its matching categorical encoder.
 
 
-## At a glance
+## 📊 At a glance
 
 |  |  |
 |---|---|
@@ -20,7 +20,7 @@ The application is built with **Streamlit** and uses a saved, tuned **Random For
 | **2011–2012** historical coverage | **36** final model features |
 | **Random Forest** deployed estimator | **0.9458** deployed-model R² |
 
-## Application
+## 🖥️ Application
 
 The Streamlit interface is organised into four focused areas:
 
@@ -33,7 +33,11 @@ The Streamlit interface is organised into four focused areas:
 
 The forecast page also compares the four supported weather categories while keeping the other selected inputs unchanged.
 
-## What the data shows
+## 📸 Screenshots
+<img width="1896" height="1427" alt="Mobility_Analytics01" src="https://github.com/user-attachments/assets/3af50c8e-8d63-400b-a8b7-8f2a549a2505" />
+
+
+## 📈 What the data shows
 
 The charts below are generated from the cleaned project dataset. They illustrate **average rentals per hour**, rather than total daily or monthly volume.
 
@@ -64,7 +68,7 @@ A few observations from the dataset:
 - **Weather:** clear conditions have higher average rentals than mist, light snow or heavy rain.
 - **Model drivers:** hour of day is the most influential feature in the deployed Random Forest. Feature importance describes model behaviour; it does not establish causation.
 
-## Data and modelling workflow
+## 🔄 Data and modelling workflow
 
 ```mermaid
 flowchart TD
@@ -78,7 +82,7 @@ flowchart TD
     H --> I["Estimated hourly rentals"]
 ```
 
-## Dataset
+## 🗃️ Dataset
 
 The project uses **17,379 hourly observations** with 17 original attributes. The records span **01 Jan 2011 to 31 Dec 2012**.
 
@@ -90,7 +94,7 @@ The project uses **17,379 hourly observations** with 17 original attributes. The
 | User information | Casual and registered users |
 | Prediction target | `cnt` — total rentals in the hour |
 
-## Preparation and feature engineering
+## 🛠️ Preparation and feature engineering
 
 1. The source marker `?` is treated as missing data.
 2. The date column is parsed into datetime values and numeric columns are converted to numeric types.
@@ -102,7 +106,7 @@ The project uses **17,379 hourly observations** with 17 original attributes. The
 8. Categorical features are transformed with the fitted `OneHotEncoder`, producing a final matrix of **36 model inputs**.
 
 
-## Model performance
+## 🏆 Model performance
 
 Three regression algorithms were compared on an **80/20 train-test split**: 13,903 training rows and 3,476 test rows. Predictions were converted back to the original rental-count scale before calculating RMSE, MAE and R².
 
@@ -119,22 +123,22 @@ Three regression algorithms were compared on an **80/20 train-test split**: 13,9
 
 The estimator predicts the log-transformed target. The application converts the prediction back to the rental-count scale with `expm1` and displays a non-negative integer estimate.
 
-## Run locally
+## 💻 Run locally
 
-### Requirements
+### 📋 Requirements
 
 - Python **3.11 or 3.12** (recommended)
 - Git
 - The dataset and model artifacts included in this repository
 
-### 1. Clone the repository
+### 📥 1. Clone the repository
 
 ```bash
 git clone https://github.com/<your-username>/<your-repository>.git
 cd <your-repository>
 ```
 
-### 2. Create and activate a virtual environment
+### 🐍 2. Create and activate a virtual environment
 
 **Windows PowerShell**
 
@@ -150,14 +154,14 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 📦 3. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Start the application
+### 🚀 4. Start the application
 
 ```bash
 streamlit run app.py
@@ -165,7 +169,7 @@ streamlit run app.py
 
 Streamlit will print a local URL in the terminal (usually `http://localhost:8501`). Open that address in your browser.
 
-## Using the demand estimator
+## 🎛️ Using the demand estimator
 
 1. Open **Demand forecast** from the sidebar.
 2. Choose a date between **1 January 2011 and 31 December 2012**.
@@ -175,7 +179,7 @@ Streamlit will print a local URL in the terminal (usually `http://localhost:8501
 
 The app recreates the engineered features and one-hot encodings used during model training before passing the 36-column input to the saved estimator.
 
-## Tests
+## 🧪 Tests
 
 Install the development dependencies and run the automated tests:
 
@@ -186,7 +190,7 @@ python -m pytest -q
 
 The current repository test suite contains **3 tests** covering model-service feature construction and prediction behaviour.
 
-## Project structure
+## 📁 Project structure
 
 ```text
 .
@@ -223,7 +227,7 @@ The current repository test suite contains **3 tests** covering model-service fe
     └── test_model_service.py
 ```
 
-## Limitations
+## ⚠️ Limitations
 
 - **Historical coverage:** the model was trained on 2011–2012 data. Inputs outside this period are not supported.
 - **Normalized weather values:** the four weather inputs use the dataset's 0–1 normalized scale, not Celsius, physical windspeed units or percentage humidity.
