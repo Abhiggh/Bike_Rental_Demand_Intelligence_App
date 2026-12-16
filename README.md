@@ -34,7 +34,13 @@ The Streamlit interface is organised into four focused areas:
 The forecast page also compares the four supported weather categories while keeping the other selected inputs unchanged.
 
 ## 📸 Screenshots
-<img width="1896" height="1427" alt="Mobility_Analytics01" src="https://github.com/user-attachments/assets/3af50c8e-8d63-400b-a8b7-8f2a549a2505" />
+| Overview |
+| :---: |
+| <img width="1896" height="1427" alt="Mobility_Analytics01" src="https://github.com/user-attachments/assets/3af50c8e-8d63-400b-a8b7-8f2a549a2505" /> |
+| Demand forecast |
+| <img width="1867" height="2109" alt="Mobility_Analytics02" src="https://github.com/user-attachments/assets/f2d15545-5448-44ce-aa0c-4df0b3601b84" /> |
+| Explore data |
+| <img width="1877" height="1346" alt="Mobility_Analytics03" src="https://github.com/user-attachments/assets/5770f044-1315-4441-90e9-6bc9112b49e0" /> |
 
 
 ## 📈 What the data shows
